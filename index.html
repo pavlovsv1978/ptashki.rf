@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ранние пташки — сервис формирования ответственного воспитания</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFAF3;
+    --dark: #0E1035;
+    --orange: #ED6942;
+    --yellow: #F4C146;
+    --sun: #ED9E2A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    gap: 40px;
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: transform .3s ease;
+  }
+  .logo:hover { transform: scale(1.03); }
+
+  .logo-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1;
+    text-align: center;
+    color: var(--orange);
+    letter-spacing: -0.02em;
+  }
+
+  .logo-subtitle {
+    font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+    color: var(--dark);
+    text-align: center;
+    max-width: 360px;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  /* Варианты цвета */
+  .variant-bright .logo-title { color: var(--orange); }
+  .variant-bright .chick-body { fill: var(--yellow); }
+  .variant-bright .chick-belly { fill: #FAD66B; }
+  .variant-bright .sun-circle { fill: var(--orange); }
+  .variant-bright .sun-ray { stroke: var(--orange); }
+
+  .variant-soft .logo-title { color: #F0A070; }
+  .variant-soft .chick-body { fill: #FAD66B; }
+  .variant-soft .chick-belly { fill: #FCE48A; }
+  .variant-soft .sun-circle { fill: var(--sun); }
+  .variant-soft .sun-ray { stroke: var(--sun); }
+
+  /* Демо-секция с двумя вариантами */
+  .showcase {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 80px;
+    padding: 60px 40px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(14, 16, 53, 0.06);
+  }
+
+  .showcase-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .arrow {
+    width: 60px;
+    height: 2px;
+    background: var(--orange);
+    position: relative;
+  }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-left: 10px solid var(--orange);
+  }
+
+  .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8a8a9a;
+    margin-top: 8px;
+  }
+
+  /* Шапка сайта (пример использования) */
+  .header-demo {
+    margin-top: 80px;
+    background: #fff;
+    border-radius: 24px;
+    padding: 20px 32px;
+    box-shadow: 0 10px 40px rgba(14, 16, 53, 0.06);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-logo .logo-title {
+    font-size: 1.4rem;
+    text-align: left;
+  }
+  .header-logo .logo-subtitle { display: none; }
+  .header-logo svg { width: 48px; height: 48px; }
+
+  nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--orange); }
+
+  .cta {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+  }
+  .cta:hover { background: #d95a35; transform: translateY(-1px); }
+
+  @media (max-width: 768px) {
+    .showcase { grid-template-columns: 1fr; gap: 30px; }
+    .arrow { transform: rotate(90deg); margin: 0 auto; }
+    nav ul { gap: 16px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Главный логотип (яркий вариант) -->
+  <section class="hero">
+    <div class="logo variant-bright">
+      <!-- SVG-цыплёнок -->
+      <svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Лучи солнца -->
+        <g class="sun-ray" stroke-width="5" stroke-linecap="round">
+          <line x1="110" y1="20" x2="110" y2="8"/>
+          <line x1="150" y1="30" x2="158" y2="20"/>
+          <line x1="175" y1="55" x2="188" y2="55"/>
+          <line x1="185" y1="90" x2="198" y2="95"/>
+          <line x1="35" y1="55" x2="22" y2="55"/>
+          <line x1="70" y1="30" x2="62" y2="20"/>
+          <line x1="35" y1="90" x2="22" y2="95"/>
+        </g>
+        <!-- Солнце -->
+        <circle class="sun-circle" cx="110" cy="85" r="55"/>
+        <!-- Тело цыплёнка -->
+        <ellipse class="chick-body" cx="110" cy="135" rx="55" ry="50" stroke="#0E1035" stroke-width="5"/>
+        <!-- Животик -->
+        <ellipse class="chick-belly" cx="110" cy="145" rx="35" ry="30"/>
+        <!-- Крылья -->
+        <path d="M 60 130 Q 40 145 55 165 Q 70 155 65 140 Z" fill="#F4C146" stroke="#0E1035" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 160 130 Q 180 145 165 165 Q 150 155 155 140 Z" fill="#F4C146" stroke="#0E1035" stroke-width="5" stroke-linejoin="round"/>
+        <!-- Голова -->
+        <circle class="chick-body" cx="110" cy="95" r="38" stroke="#0E1035" stroke-width="5"/>
+        <!-- Хохолок -->
+        <path d="M 100 60 Q 105 45 110 55 Q 115 40 120 58" fill="none" stroke="#0E1035" stroke-width="5" stroke-linecap="round"/>
+        <!-- Глаза -->
+        <circle cx="95" cy="90" r="6" fill="#0E1035"/>
+        <circle cx="125" cy="90" r="6" fill="#0E1035"/>
+        <circle cx="97" cy="88" r="2" fill="#fff"/>
+        <circle cx="127" cy="88" r="2" fill="#fff"/>
+        <!-- Щёчки -->
+        <circle cx="82" cy="105" r="5" fill="#F5A0A0" opacity="0.7"/>
+        <circle cx="138" cy="105" r="5" fill="#F5A0A0" opacity="0.7"/>
+        <!-- Клюв -->
+        <path d="M 103 105 L 110 118 L 117 105 Z" fill="#ED6942" stroke="#0E1035" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Лапки -->
+        <path d="M 95 180 L 95 200 M 95 200 L 85 205 M 95 200 L 95 208 M 95 200 L 105 205" stroke="#0E1035" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M 125 180 L 125 200 M 125 200 L 115 205 M 125 200 L 125 208 M 125 200 L 135 205" stroke="#0E1035" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+
+      <div class="logo-title">Ранние<br>пташки</div>
+      <div class="logo-subtitle">сервис формирования<br>ответственного воспитания</div>
+    </div>
+  </section>
+
+  <!-- Сравнение двух вариантов -->
+  <section class="showcase">
+    <div class="showcase-item variant-bright">
+      <svg width="160" height="160" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <g class="sun-ray" stroke-width="5" stroke-linecap="round">
+          <line x1="110" y1="20" x2="110" y2="8"/>
+          <line x1="150" y1="30" x2="158" y2="20"/>
+          <line x1="175" y1="55" x2="188" y2="55"/>
+          <line x1="185" y1="90" x2="198" y2="95"/>
+          <line x1="35" y1="55" x2="22" y2="55"/>
+          <line x1="70" y1="30" x2="62" y2="20"/>
+          <line x1="35" y1="90" x2="22" y2="95"/>
+        </g>
+        <circle class="sun-circle" cx="110" cy="85" r="55"/>
+        <ellipse class="chick-body" cx="110" cy="135" rx="55" ry="50" stroke="#0E1035" stroke-width="5"/>
+        <ellipse class="chick-belly" cx="110" cy="145" rx="35" ry="30"/>
+        <path d="M 60 130 Q 40 145 55 165 Q 70 155 65 140 Z" fill="#F4C146" stroke="#0E1035" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 160 130 Q 180 145 165 165 Q 150 155 155 140 Z" fill="#F4C146" stroke="#0E1035" stroke-width="5" stroke-linejoin="round"/>
+        <circle class="chick-body" cx="110" cy="95" r="38" stroke="#0E1035" stroke-width="5"/>
+        <path d="M 100 60 Q 105 45 110 55 Q 115 40 120 58" fill="none" stroke="#0E1035" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="95" cy="90" r="6" fill="#0E1035"/>
+        <circle cx="125" cy="90" r="6" fill="#0E1035"/>
+        <circle cx="97" cy="88" r="2" fill="#fff"/>
+        <circle cx="127" cy="88" r="2" fill="#fff"/>
+        <circle cx="82" cy="105" r="5" fill="#F5A0A0" opacity="0.7"/>
+        <circle cx="138" cy="105" r="5" fill="#F5A0A0" opacity="0.7"/>
+        <path d="M 103 105 L 110 118 L 117 105 Z" fill="#ED6942" stroke="#0E1035" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M 95 180 L 95 200 M 95 200 L 85 205 M 95 200 L 95 208 M 95 200 L 105 205" stroke="#0E1035" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M 125 180 L 125 200 M 125 200 L 115 205 M 125 200 L 125 208 M 125 200 L 135 205" stroke="#0E1035" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="logo-title" style="font-family:'Nunito';font-weight:900;font-size:1.8rem;text-align:center;line-height:1;">Ранние<br>пташки</div>
+      <div class="logo-subtitle">сервис формирования<br>ответственного воспитания</div>
+      <div class="label">Яркий вариант</div>
+    </div>
+
+    <div class="arrow"></div>
+
+    <div class="showcase-item variant-soft">
+      <svg width="160" height="160" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <g class="sun-ray" stroke-width="5" stroke-linecap="round">
+          <line x1="110" y1="20" x2="110" y2="8"/>
+          <line x1="150" y1="30" x2="158" y2="20"/>
+          <line x1="175" y1="55" x2="188" y2="55"/>
+          <line x1="185" y1="90" x2="198" y2="95"/>
+          <line x1="35" y1="55" x2="22" y2="55"/>
+          <line x1="70" y1="30" x2="62" y2="20"/>
+          <line x1="35" y1="90" x2="22" y2="95"/>
+        </g>
+        <circle class="sun-circle" cx="110" cy="85" r="55"/>
+        <ellipse class="chick-body" cx="110" cy="135" rx="55" ry="50" stroke="#0E1035" stroke-width="5"/>
+        <ellipse class="chick-belly" cx="110" cy="145" rx="35" ry="30"/>
+        <path d="M 60 130 Q 40 145 55 165 Q 70 155 65 140 Z" fill="#FAD66B" stroke="#0E1035" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 160 130 Q 180 145 165 165 Q 150 155 155 140 Z" fill="#FAD66B" stroke="#0E1035" stroke-width="5" stroke-linejoin="round"/>
+        <circle class="chick-body" cx="110" cy="95" r="38" stroke="#0E1035" stroke-width="5"/>
+        <path d="M 100 60 Q 105 45 110 55 Q 115 40 120 58" fill="none" stroke="#0E1035" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="95" cy="90" r="6" fill="#0E1035"/>
+        <circle cx="125" cy="90" r="6" fill="#0E1035"/>
+        <circle cx="97" cy="88" r="2" fill="#fff"/>
+        <circle cx="127" cy="88" r="2" fill="#fff"/>
+        <circle cx="82" cy="105" r="5" fill="#F5A0A0" opacity="0.7"/>
+        <circle cx="138" cy="105" r="5" fill="#F5A0A0" opacity="0.7"/>
+        <path d="M 103 105 L 110 118 L 117 105 Z" fill="#ED9E2A" stroke="#0E1035" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M 95 180 L 95 200 M 95 200 L 85 205 M 95 200 L 95 208 M 95 200 L 105 205" stroke="#0E1035" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M 125 180 L 125 200 M 125 200 L 115 205 M 125 200 L 125 208 M 125 200 L 135 205" stroke="#0E1035" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="logo-title" style="font-family:'Nunito';font-weight:900;font-size:1.8rem;text-align:center;line-height:1;color:#F0A070;">Ранние<br>пташки</div>
+      <div class="logo-subtitle">сервис формирования<br>ответственного воспитания</div>
+      <div class="label">Мягкий вариант</div>
+    </div>
+  </section>
+
+  <!-- Пример шапки сайта -->
+  <section class="header-demo">
+    <div class="header-inner">
+      <div class="header-logo variant-bright">
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <g class="sun-ray" stroke-width="6" stroke-linecap="round">
+            <line x1="110" y1="20" x2="110" y2="8"/>
+            <line x1="150" y1="30" x2="158" y2="20"/>
+            <line x1="175" y1="55" x2="188" y2="55"/>
+            <line x1="35" y1="55" x2="22" y2="55"/>
+            <line x1="70" y1="30" x2="62" y2="20"/>
+          </g>
+          <circle class="sun-circle" cx="110" cy="85" r="55"/>
+          <ellipse class="chick-body" cx="110" cy="135" rx="55" ry="50" stroke="#0E1035" stroke-width="5"/>
+          <circle class="chick-body" cx="110" cy="95" r="38" stroke="#0E1035" stroke-width="5"/>
+          <path d="M 100 60 Q 105 45 110 55 Q 115 40 120 58" fill="none" stroke="#0E1035" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="95" cy="90" r="6" fill="#0E1035"/>
+          <circle cx="125" cy="90" r="6" fill="#0E1035"/>
+          <circle cx="97" cy="88" r="2" fill="#fff"/>
+          <circle cx="127" cy="88" r="2" fill="#fff"/>
+          <path d="M 103 105 L 110 118 L 117 105 Z" fill="#ED6942" stroke="#0E1035" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="logo-title">Ранние пташки</div>
+          <div class="logo-subtitle">сервис формирования ответственного воспитания</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#">О сервисе</a></li>
+          <li><a href="#">Диагностика</a></li>
+          <li><a href="#">Отзывы</a></li>
+          <li><a href="#">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="cta">Записаться</button>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
