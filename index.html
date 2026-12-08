@@ -1,1058 +1,1306 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ранние пташки — ИИ-платформа поддержки родительства</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --floral: #FFFAF3;
-    --deep: #0E1035;
-    --mandarin: #F99653;
-    --carrot: #F9B058;
-    --yellow: #FDDB77;
-    --yellow-light: #FFF4CC;
-    --orange-light: #FFE8D6;
-    --peach: #FFD4B8;
-    --muted: #6B6B7B;
-    --soft: #F5F0E8;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ранние пташки — ИИ-помощник для родителей</title>
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  html { scroll-behavior: smooth; }
+    <style>
+        :root {
+            --background: #FFFAF3;
+            --navy: #0E1035;
+            --orange: #F99653;
+            --yellow: #FFDC79;
+            --peach: #FFEBD7;
+            --text: #51516A;
+            --white: #FFFFFF;
+        }
 
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--floral);
-    color: var(--deep);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-  .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+        html {
+            scroll-behavior: smooth;
+        }
 
-  h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; font-weight: 800; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--background);
+            color: var(--navy);
+            overflow-x: hidden;
+        }
 
-  /* ===== NAV ===== */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    background: rgba(255, 250, 243, 0.9);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(14, 16, 53, 0.08);
-    padding: 14px 0;
-  }
-  .nav-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 900;
-    font-size: 1.15rem;
-    color: var(--mandarin);
-    text-decoration: none;
-  }
-  .logo-icon {
-    width: 38px;
-    height: 38px;
-    background: linear-gradient(135deg, var(--mandarin), var(--carrot));
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-  }
-  .nav-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-  }
-  .nav-links a {
-    color: var(--deep);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.92rem;
-    transition: color .2s;
-  }
-  .nav-links a:hover { color: var(--mandarin); }
-  .nav-cta {
-    background: var(--mandarin);
-    color: white;
-    border: none;
-    padding: 10px 22px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.92rem;
-    cursor: pointer;
-    font-family: 'Nunito', sans-serif;
-    transition: transform .2s, box-shadow .2s;
-  }
-  .nav-cta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(249, 150, 83, 0.4);
-  }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-  /* ===== HERO ===== */
-  .hero {
-    min-height: 100vh;
-    padding: 120px 0 80px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -200px;
-    right: -200px;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, var(--yellow-light) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: -100px;
-    left: -100px;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, var(--orange-light) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 60px;
-    align-items: center;
-    position: relative;
-    z-index: 1;
-  }
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--yellow-light);
-    border: 1px solid var(--yellow);
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    color: var(--deep);
-    font-weight: 600;
-    margin-bottom: 24px;
-    font-family: 'Nunito', sans-serif;
-  }
-  .hero h1 {
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 24px;
-    color: var(--deep);
-  }
-  .hero h1 .accent {
-    color: var(--mandarin);
-    position: relative;
-  }
-  .hero h1 .accent::after {
-    content: '';
-    position: absolute;
-    bottom: 4px;
-    left: 0;
-    right: 0;
-    height: 12px;
-    background: var(--yellow);
-    opacity: 0.5;
-    z-index: -1;
-    border-radius: 4px;
-  }
-  .hero-subtitle {
-    font-size: 1.15rem;
-    color: var(--muted);
-    margin-bottom: 32px;
-    max-width: 520px;
-  }
-  .hero-formula {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 36px;
-    padding: 18px 22px;
-    background: white;
-    border: 2px solid var(--yellow);
-    border-radius: 16px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
-  }
-  .hero-formula .chip {
-    background: var(--orange-light);
-    padding: 6px 12px;
-    border-radius: 8px;
-    color: var(--deep);
-  }
-  .hero-formula .plus { color: var(--mandarin); font-size: 1.3rem; }
-  .hero-formula .eq { color: var(--muted); }
-  .hero-formula .result {
-    background: var(--mandarin);
-    color: white;
-    padding: 6px 14px;
-    border-radius: 8px;
-  }
-  .hero-actions {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .btn-primary {
-    background: var(--mandarin);
-    color: white;
-    border: none;
-    padding: 14px 28px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    font-family: 'Nunito', sans-serif;
-    transition: transform .2s, box-shadow .2s;
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(249, 150, 83, 0.4);
-  }
-  .btn-secondary {
-    background: white;
-    color: var(--deep);
-    border: 2px solid var(--deep);
-    padding: 14px 28px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    font-family: 'Nunito', sans-serif;
-    transition: all .2s;
-  }
-  .btn-secondary:hover {
-    background: var(--deep);
-    color: white;
-  }
+        .container {
+            width: min(1180px, 88%);
+            margin: 0 auto;
+        }
 
-  .hero-visual {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .hero-chick {
-    width: 100%;
-    max-width: 420px;
-    aspect-ratio: 1;
-    background: linear-gradient(135deg, var(--yellow-light), var(--orange-light));
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    box-shadow: 0 30px 80px rgba(249, 150, 83, 0.2);
-  }
-  .hero-chick svg {
-    width: 70%;
-    height: 70%;
-  }
-  .floating-card {
-    position: absolute;
-    background: white;
-    border-radius: 16px;
-    padding: 14px 18px;
-    box-shadow: 0 10px 30px rgba(14, 16, 53, 0.1);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 0.85rem;
-    animation: float 4s ease-in-out infinite;
-  }
-  .floating-card .fc-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-  }
-  .fc-1 { top: 10%; left: -10%; animation-delay: 0s; }
-  .fc-1 .fc-icon { background: var(--yellow-light); }
-  .fc-2 { top: 30%; right: -10%; animation-delay: 1s; }
-  .fc-2 .fc-icon { background: var(--orange-light); }
-  .fc-3 { bottom: 15%; left: -5%; animation-delay: 2s; }
-  .fc-3 .fc-icon { background: var(--peach); }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
+        /* Шапка */
 
-  /* ===== SECTIONS ===== */
-  section { padding: 100px 0; position: relative; }
-  .section-header {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 60px;
-  }
-  .section-tag {
-    display: inline-block;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 0.85rem;
-    color: var(--mandarin);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    background: var(--orange-light);
-    padding: 6px 14px;
-    border-radius: 999px;
-  }
-  .section-title {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
-  }
-  .section-desc {
-    color: var(--muted);
-    font-size: 1.05rem;
-  }
+        header {
+            padding: 25px 0;
+        }
 
-  /* ===== PROBLEM ===== */
-  .problem {
-    background: linear-gradient(180deg, var(--floral), var(--soft));
-  }
-  .problem-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-  }
-  .problem-card {
-    background: white;
-    border-radius: 20px;
-    padding: 28px;
-    position: relative;
-    overflow: hidden;
-    transition: transform .3s, box-shadow .3s;
-    border: 1px solid rgba(14, 16, 53, 0.06);
-  }
-  .problem-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px rgba(14, 16, 53, 0.08);
-  }
-  .problem-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--mandarin), var(--carrot));
-  }
-  .problem-emoji {
-    font-size: 2rem;
-    margin-bottom: 16px;
-  }
-  .problem-title {
-    font-size: 1.15rem;
-    margin-bottom: 10px;
-    color: var(--deep);
-  }
-  .problem-desc {
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
 
-  /* ===== SOLUTION / AGENTS ===== */
-  .solution {
-    background: var(--floral);
-  }
-  .agents-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-  }
-  .agent-card {
-    background: white;
-    border-radius: 20px;
-    padding: 28px;
-    border: 2px solid transparent;
-    transition: all .3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .agent-card:hover {
-    border-color: var(--mandarin);
-    transform: translateY(-4px);
-    box-shadow: 0 15px 35px rgba(249, 150, 83, 0.15);
-  }
-  .agent-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.6rem;
-    margin-bottom: 18px;
-  }
-  .agent-card:nth-child(1) .agent-icon { background: #FFE4E4; }
-  .agent-card:nth-child(2) .agent-icon { background: var(--yellow-light); }
-  .agent-card:nth-child(3) .agent-icon { background: #E4F0FF; }
-  .agent-card:nth-child(4) .agent-icon { background: #E8F8F0; }
-  .agent-card:nth-child(5) .agent-icon { background: #F0E4FF; }
-  .agent-card:nth-child(6) .agent-icon { background: var(--orange-light); }
-  .agent-card:nth-child(7) .agent-icon { background: #E4F4FF; }
-  .agent-card:nth-child(8) .agent-icon { background: #FFE4F0; }
-  .agent-name {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 1.2rem;
-    margin-bottom: 8px;
-    color: var(--deep);
-  }
-  .agent-role {
-    font-size: 0.82rem;
-    color: var(--mandarin);
-    font-weight: 600;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .agent-desc {
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--orange);
+            font-size: 28px;
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -1px;
+        }
 
-  /* ===== TECH ===== */
-  .tech {
-    background: linear-gradient(135deg, var(--orange-light), var(--yellow-light));
-    border-top: 1px solid rgba(14, 16, 53, 0.06);
-    border-bottom: 1px solid rgba(14, 16, 53, 0.06);
-  }
-  .tech-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-  }
-  .tech-card {
-    background: white;
-    border-radius: 20px;
-    padding: 32px;
-    position: relative;
-    transition: transform .3s;
-  }
-  .tech-card:hover { transform: translateY(-4px); }
-  .tech-number {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 900;
-    font-size: 3rem;
-    color: var(--mandarin);
-    opacity: 0.2;
-    line-height: 1;
-    margin-bottom: 12px;
-  }
-  .tech-title {
-    font-size: 1.2rem;
-    margin-bottom: 12px;
-    color: var(--deep);
-  }
-  .tech-desc {
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
+        .logo svg {
+            width: 65px;
+            height: 75px;
+        }
 
-  /* ===== CYCLE ===== */
-  .cycle {
-    background: var(--floral);
-  }
-  .cycle-box {
-    background: white;
-    border-radius: 24px;
-    padding: 48px;
-    border: 2px solid var(--yellow);
-    position: relative;
-  }
-  .cycle-flow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-    margin-bottom: 40px;
-  }
-  .cycle-step {
-    background: linear-gradient(135deg, var(--orange-light), var(--yellow-light));
-    border-radius: 12px;
-    padding: 14px 20px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
-    position: relative;
-    transition: transform .3s;
-  }
-  .cycle-step:hover { transform: scale(1.05); }
-  .cycle-step::after {
-    content: '→';
-    position: absolute;
-    right: -16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--mandarin);
-    font-size: 1.2rem;
-    font-weight: 700;
-  }
-  .cycle-step:last-child::after { display: none; }
-  .cycle-notes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-  }
-  .cycle-note {
-    padding: 24px;
-    background: var(--floral);
-    border-radius: 16px;
-    border-left: 4px solid var(--mandarin);
-  }
-  .cycle-note-title {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 1.05rem;
-    margin-bottom: 8px;
-    color: var(--deep);
-  }
-  .cycle-note-desc {
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 38px;
+        }
 
-  /* ===== CTA ===== */
-  .cta-section {
-    padding: 100px 0;
-  }
-  .cta-box {
-    background: linear-gradient(135deg, var(--mandarin), var(--carrot));
-    border-radius: 28px;
-    padding: 60px 40px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    color: white;
-  }
-  .cta-box::before {
-    content: '';
-    position: absolute;
-    top: -100px;
-    right: -100px;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 70%);
-  }
-  .cta-box::after {
-    content: '';
-    position: absolute;
-    bottom: -80px;
-    left: -80px;
-    width: 250px;
-    height: 250px;
-    background: radial-gradient(circle, rgba(253, 219, 119, 0.3), transparent 70%);
-  }
-  .cta-title {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
-    margin-bottom: 16px;
-    position: relative;
-  }
-  .cta-desc {
-    font-size: 1.1rem;
-    opacity: 0.95;
-    margin-bottom: 32px;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-    position: relative;
-  }
-  .cta-btn {
-    background: white;
-    color: var(--mandarin);
-    border: none;
-    padding: 16px 36px;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 1.05rem;
-    cursor: pointer;
-    font-family: 'Nunito', sans-serif;
-    transition: transform .2s, box-shadow .2s;
-    position: relative;
-  }
-  .cta-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-  }
+        nav a {
+            font-size: 17px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
 
-  /* ===== FOOTER ===== */
-  footer {
-    background: var(--deep);
-    color: var(--floral);
-    padding: 60px 0 30px;
-  }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px;
-    margin-bottom: 40px;
-  }
-  .footer-brand .logo { color: var(--mandarin); margin-bottom: 16px; }
-  .footer-brand p {
-    color: rgba(255, 250, 243, 0.7);
-    font-size: 0.9rem;
-    max-width: 320px;
-  }
-  .footer-col h4 {
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--mandarin);
-    margin-bottom: 16px;
-    font-weight: 800;
-  }
-  .footer-col ul { list-style: none; }
-  .footer-col li { margin-bottom: 10px; }
-  .footer-col a {
-    color: rgba(255, 250, 243, 0.7);
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: color .2s;
-  }
-  .footer-col a:hover { color: var(--mandarin); }
-  .footer-bottom {
-    border-top: 1px solid rgba(255, 250, 243, 0.1);
-    padding-top: 24px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-size: 0.85rem;
-    color: rgba(255, 250, 243, 0.5);
-  }
+        nav a:hover {
+            color: var(--orange);
+        }
 
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-visual { order: -1; }
-    .hero-chick { max-width: 300px; }
-    .floating-card { display: none; }
-    .nav-links { display: none; }
-    .footer-grid { grid-template-columns: 1fr 1fr; }
-    .cycle-step::after { display: none; }
-  }
-  @media (max-width: 600px) {
-    .footer-grid { grid-template-columns: 1fr; }
-    section { padding: 60px 0; }
-    .cycle-box { padding: 28px; }
-  }
-</style>
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: var(--navy);
+            color: white;
+            padding: 18px 32px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px #0e10352b;
+        }
+
+        /* Первый экран */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            min-height: 680px;
+            padding: 70px 0 110px;
+            gap: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--peach);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .badge::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background: var(--orange);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: clamp(48px, 6vw, 82px);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -3px;
+            margin-bottom: 28px;
+        }
+
+        h1 span {
+            color: var(--orange);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1 span::after {
+            content: "";
+            position: absolute;
+            bottom: -9px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            border-top: 6px solid var(--yellow);
+            border-radius: 50%;
+            transform: rotate(-2deg);
+        }
+
+        .hero p {
+            font-size: 21px;
+            line-height: 1.6;
+            color: var(--text);
+            max-width: 510px;
+            margin-bottom: 35px;
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bird {
+            width: 85%;
+            max-width: 430px;
+            position: relative;
+            z-index: 2;
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(3deg);
+            }
+        }
+
+        .bird-shadow {
+            position: absolute;
+            bottom: -15px;
+            width: 210px;
+            height: 24px;
+            background: #f9d9ae;
+            border-radius: 50%;
+            opacity: 0.55;
+            animation: shadow 4s ease-in-out infinite;
+        }
+
+        @keyframes shadow {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(0.75);
+            }
+        }
+
+        .star {
+            position: absolute;
+            color: var(--yellow);
+            font-size: 58px;
+            animation: sparkle 3s infinite ease-in-out;
+        }
+
+        .star-one {
+            top: 12%;
+            left: 2%;
+        }
+
+        .star-two {
+            right: 0;
+            bottom: 20%;
+            animation-delay: 1s;
+        }
+
+        .star-three {
+            top: 5%;
+            right: 10%;
+            font-size: 35px;
+            animation-delay: 2s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                transform: scale(1) rotate(0);
+            }
+
+            50% {
+                transform: scale(1.25) rotate(20deg);
+            }
+        }
+
+        /* Преимущества */
+
+        .benefits {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: clamp(36px, 4vw, 58px);
+            line-height: 1.15;
+            font-weight: 900;
+            letter-spacing: -1.8px;
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            color: var(--text);
+            font-size: 20px;
+            line-height: 1.6;
+            max-width: 650px;
+            margin-bottom: 45px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .benefit-card {
+            padding: 36px;
+            border-radius: 35px;
+            transition: 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .benefit-card:nth-child(1) {
+            background: #FFE8D5;
+        }
+
+        .benefit-card:nth-child(2) {
+            background: #FFF0BD;
+        }
+
+        .benefit-card:nth-child(3) {
+            background: #E5EDFF;
+        }
+
+        .icon {
+            font-size: 44px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 27px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .benefit-card p,
+        .step p {
+            font-size: 17px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Помощники */
+
+        .assistants {
+            background: var(--peach);
+            border-radius: 60px;
+            padding: 90px 0;
+            margin: 60px 0;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .tab {
+            padding: 14px 23px;
+            border: none;
+            border-radius: 40px;
+            background: var(--background);
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .tab:hover {
+            transform: translateY(-3px);
+        }
+
+        .tab.active {
+            background: var(--navy);
+            color: white;
+        }
+
+        .assistant-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--background);
+            border-radius: 36px;
+            padding: 50px;
+            min-height: 260px;
+            align-items: center;
+        }
+
+        .assistant-content.animate {
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .assistant-label {
+            color: #AD5521;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        .answer {
+            font-size: 19px;
+            line-height: 1.7;
+            color: var(--text);
+        }
+
+        /* Как работает */
+
+        .how {
+            padding: 80px 0 110px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .step-number {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--yellow);
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .step:nth-child(2) .step-number {
+            background: var(--orange);
+        }
+
+        .step:nth-child(3) .step-number {
+            background: #BFD4FF;
+        }
+
+        /* Безопасность */
+
+        .safety {
+            background: var(--navy);
+            color: white;
+            padding: 65px;
+            border-radius: 45px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .safety h2 {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .safety p {
+            max-width: 700px;
+            font-size: 19px;
+            line-height: 1.7;
+            color: #DCDDED;
+            position: relative;
+            z-index: 2;
+        }
+
+        .safety-decoration {
+            position: absolute;
+            right: 45px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--yellow);
+            font-size: 190px;
+            opacity: 0.2;
+        }
+
+        /* Частые вопросы */
+
+        .faq {
+            padding: 110px 0;
+        }
+
+        details {
+            border-bottom: 1px solid #E5DED6;
+            padding: 25px 0;
+        }
+
+        summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: 800;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            font-size: 32px;
+            color: var(--orange);
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        details p {
+            max-width: 800px;
+            padding-top: 15px;
+            color: var(--text);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* Подвал */
+
+        footer {
+            background: var(--peach);
+            border-radius: 45px 45px 0 0;
+            padding: 45px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .copyright {
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .back-top {
+            font-weight: 800;
+        }
+
+        /* Мобильная версия */
+
+        @media (max-width: 900px) {
+            nav {
+                gap: 20px;
+            }
+
+            nav a {
+                font-size: 15px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 60px 0 80px;
+                gap: 60px;
+                min-height: auto;
+            }
+
+            .hero p {
+                margin: 0 auto 30px;
+            }
+
+            .hero-image {
+                max-width: 450px;
+                width: 100%;
+                margin: 0 auto;
+            }
+
+            .benefits-grid,
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .assistant-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .step {
+                padding: 15px 0;
+            }
+
+            .safety {
+                padding: 45px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 0;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .logo svg {
+                width: 48px;
+                height: 55px;
+            }
+
+            nav a {
+                display: none;
+            }
+
+            nav a:first-child {
+                display: block;
+                background: var(--navy);
+                color: white;
+                padding: 11px 18px;
+                border-radius: 30px;
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: clamp(39px, 10vw, 54px);
+                letter-spacing: -1.8px;
+            }
+
+            .hero {
+                padding-top: 35px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .button {
+                font-size: 16px;
+                padding: 16px 24px;
+            }
+
+            .bird {
+                width: 78%;
+            }
+
+            .star {
+                font-size: 38px;
+            }
+
+            .benefits {
+                padding: 50px 0;
+            }
+
+            .benefit-card {
+                padding: 28px;
+                border-radius: 25px;
+            }
+
+            .section-description {
+                font-size: 18px;
+                margin-bottom: 30px;
+            }
+
+            .assistants {
+                padding: 55px 0;
+                margin: 25px 0;
+                border-radius: 32px;
+            }
+
+            .tabs {
+                gap: 8px;
+            }
+
+            .tab {
+                padding: 11px 15px;
+                font-size: 14px;
+            }
+
+            .assistant-content {
+                padding: 26px;
+                border-radius: 25px;
+            }
+
+            .question {
+                font-size: 25px;
+            }
+
+            .answer {
+                font-size: 17px;
+            }
+
+            .how {
+                padding: 60px 0;
+            }
+
+            .safety {
+                padding: 32px 26px;
+                border-radius: 30px;
+            }
+
+            .safety h2 {
+                font-size: 32px;
+            }
+
+            .safety p {
+                font-size: 17px;
+            }
+
+            .faq {
+                padding: 70px 0;
+            }
+
+            summary {
+                font-size: 19px;
+            }
+
+            details p {
+                font-size: 16px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
 </head>
-<body>
 
-<!-- NAV -->
-<nav>
-  <div class="container nav-inner">
-    <a href="#" class="logo">
-      <div class="logo-icon">🐥</div>
-      <span>Ранние пташки</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#problem">Проблема</a></li>
-      <li><a href="#agents">Агенты</a></li>
-      <li><a href="#tech">Технология</a></li>
-      <li><a href="#cycle">Как работает</a></li>
-    </ul>
-    <button class="nav-cta">Начать</button>
-  </div>
-</nav>
+<body id="top">
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-badge">🌟 ИИ-платформа для родителей · от 0 до 7 лет</div>
-        <h1>
-          Научно обоснованная <span class="accent">поддержка родительства</span> и персонализация развития ребёнка
-        </h1>
-        <p class="hero-subtitle">
-          Мультиагентная мультимодальная платформа, которая помогает растить ребёнка осознанно — без тревоги, рутины и упущенных «окошек» развития.
-        </p>
+    <!-- Векторный логотип -->
 
-        <div class="hero-formula">
-          <span class="chip">8 ИИ-агентов</span>
-          <span class="plus">+</span>
-          <span class="chip">Лонгитюдный профиль</span>
-          <span class="eq">=</span>
-          <span class="result">Уверенное родительство</span>
-        </div>
+    <svg xmlns="http://www.w3.org/2000/svg"
+         style="position:absolute;width:0;height:0"
+         aria-hidden="true">
 
-        <div class="hero-actions">
-          <button class="btn-primary">Попробовать бесплатно</button>
-          <button class="btn-secondary">Узнать больше</button>
-        </div>
-      </div>
+        <symbol id="chick" viewBox="0 0 400 460">
 
-      <div class="hero-visual">
-        <div class="hero-chick">
-          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-            <g stroke-width="5" stroke-linecap="round">
-              <line x1="110" y1="20" x2="110" y2="8" stroke="#F99653"/>
-              <line x1="150" y1="30" x2="158" y2="20" stroke="#F99653"/>
-              <line x1="175" y1="55" x2="188" y2="55" stroke="#F99653"/>
-              <line x1="185" y1="90" x2="198" y2="95" stroke="#F99653"/>
-              <line x1="35" y1="55" x2="22" y2="55" stroke="#F99653"/>
-              <line x1="70" y1="30" x2="62" y2="20" stroke="#F99653"/>
-              <line x1="35" y1="90" x2="22" y2="95" stroke="#F99653"/>
+            <!-- Лучи солнца -->
+
+            <g stroke="#F99653"
+               stroke-width="11"
+               stroke-linecap="round">
+
+                <path d="M200 15V43"/>
+                <path d="M125 34L138 60"/>
+                <path d="M275 34L262 60"/>
+                <path d="M62 85L85 103"/>
+                <path d="M338 85L315 103"/>
+                <path d="M27 155L57 161"/>
+                <path d="M373 155L343 161"/>
+                <path d="M27 235L57 228"/>
+                <path d="M373 235L343 228"/>
+
             </g>
-            <circle cx="110" cy="85" r="55" fill="#F99653"/>
-            <ellipse cx="60" cy="140" rx="18" ry="22" fill="#FDDB77" stroke="#0E1035" stroke-width="5" stroke-linejoin="round"/>
-            <ellipse cx="160" cy="140" rx="18" ry="22" fill="#FDDB77" stroke="#0E1035" stroke-width="5" stroke-linejoin="round"/>
-            <ellipse cx="110" cy="140" rx="55" ry="50" fill="#FDDB77" stroke="#0E1035" stroke-width="5"/>
-            <ellipse cx="110" cy="150" rx="35" ry="30" fill="#FFE89A"/>
-            <circle cx="110" cy="95" r="38" fill="#FDDB77" stroke="#0E1035" stroke-width="5"/>
-            <path d="M 100 60 Q 105 45 110 55 Q 115 40 120 58" fill="none" stroke="#0E1035" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="95" cy="90" r="6" fill="#0E1035"/>
-            <circle cx="125" cy="90" r="6" fill="#0E1035"/>
-            <circle cx="97" cy="88" r="2" fill="#fff"/>
-            <circle cx="127" cy="88" r="2" fill="#fff"/>
-            <circle cx="82" cy="105" r="5" fill="#F5A0A0" opacity="0.7"/>
-            <circle cx="138" cy="105" r="5" fill="#F5A0A0" opacity="0.7"/>
-            <path d="M 103 105 L 110 118 L 117 105 Z" fill="#F99653" stroke="#0E1035" stroke-width="3" stroke-linejoin="round"/>
-          </svg>
+
+            <!-- Солнце -->
+
+            <circle cx="200"
+                    cy="192"
+                    r="132"
+                    fill="#F99653"/>
+
+            <!-- Лапки -->
+
+            <g fill="none"
+               stroke="#0E1035"
+               stroke-width="12"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+
+                <path d="M165 365L157 415"/>
+                <path d="M125 425L157 415L184 426"/>
+                <path d="M157 415L151 442"/>
+
+                <path d="M235 365L243 415"/>
+                <path d="M216 426L243 415L275 425"/>
+                <path d="M243 415L249 442"/>
+
+            </g>
+
+            <!-- Тело -->
+
+            <ellipse cx="200"
+                     cy="292"
+                     rx="108"
+                     ry="103"
+                     fill="#F8B75B"
+                     stroke="#0E1035"
+                     stroke-width="12"/>
+
+            <ellipse cx="200"
+                     cy="276"
+                     rx="101"
+                     ry="91"
+                     fill="#FFDC79"/>
+
+            <!-- Крылья -->
+
+            <path d="M120 246
+                     Q86 270 42 283
+                     Q54 318 89 316
+                     Q111 316 124 296"
+                  fill="#FFDC79"
+                  stroke="#0E1035"
+                  stroke-width="12"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+            <path d="M280 246
+                     Q314 270 358 283
+                     Q346 318 311 316
+                     Q289 316 276 296"
+                  fill="#FFDC79"
+                  stroke="#0E1035"
+                  stroke-width="12"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+            <!-- Голова -->
+
+            <path d="M135 268
+                     C72 235 92 137 171 122
+                     C156 94 175 93 192 112
+                     C197 74 224 84 216 119
+                     C301 125 327 231 265 268"
+                  fill="#FFDC79"
+                  stroke="#0E1035"
+                  stroke-width="12"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+            <!-- Глаза -->
+
+            <circle cx="154" cy="205" r="21" fill="#0E1035"/>
+            <circle cx="246" cy="205" r="21" fill="#0E1035"/>
+
+            <circle cx="149" cy="199" r="5.5" fill="white"/>
+            <circle cx="241" cy="199" r="5.5" fill="white"/>
+
+            <!-- Щёчки -->
+
+            <ellipse cx="138" cy="241" rx="16" ry="10" fill="#F99653"/>
+            <ellipse cx="262" cy="241" rx="16" ry="10" fill="#F99653"/>
+
+            <!-- Клюв -->
+
+            <path d="M200 217L224 237L200 257L176 237Z"
+                  fill="#F99653"
+                  stroke="#0E1035"
+                  stroke-width="10"
+                  stroke-linejoin="round"/>
+
+        </symbol>
+    </svg>
+
+    <!-- Шапка -->
+
+    <header>
+        <div class="container header-inner">
+
+            <a href="#top" class="logo">
+                <svg viewBox="0 0 400 460">
+                    <use href="#chick"></use>
+                </svg>
+
+                <span>Ранние<br>пташки</span>
+            </a>
+
+            <nav>
+                <a href="#assistants">Помощники</a>
+                <a href="#how">Как это работает</a>
+                <a href="#safety">Безопасность</a>
+                <a href="#faq">Вопросы</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Первый экран -->
+
+        <section class="container hero">
+
+            <div class="hero-text">
+
+                <div class="badge">
+                    Для родителей детей от 0 до 7 лет
+                </div>
+
+                <h1>
+                    Растём вместе
+                    с <span>Пташками</span>
+                </h1>
+
+                <p>
+                    Персональный ИИ-помощник для родителей.
+                    Поможем разобраться в развитии ребёнка,
+                    организовать повседневные дела и найти
+                    больше времени друг для друга.
+                </p>
+
+                <a href="#assistants" class="button">
+                    Познакомиться с Пташками
+                    <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+
+                <span class="star star-one">✦</span>
+                <span class="star star-two">✦</span>
+                <span class="star star-three">✦</span>
+
+                <svg class="bird"
+                     viewBox="0 0 400 460"
+                     role="img"
+                     aria-label="Ранние пташки">
+
+                    <use href="#chick"></use>
+                </svg>
+
+                <div class="bird-shadow"></div>
+
+            </div>
+
+        </section>
+
+        <!-- Преимущества -->
+
+        <section class="container benefits">
+
+            <h2>Меньше тревог.<br>Больше времени вместе.</h2>
+
+            <p class="section-description">
+                Родительство приносит тысячи вопросов.
+                Пташки помогут разобраться в них и сохранить
+                важные моменты взросления малыша.
+            </p>
+
+            <div class="benefits-grid">
+
+                <article class="benefit-card">
+                    <div class="icon">💛</div>
+
+                    <h3>Поддержка родителей</h3>
+
+                    <p>
+                        Ответы на повседневные вопросы,
+                        рекомендации по воспитанию и помощь
+                        в сложных ситуациях.
+                    </p>
+                </article>
+
+                <article class="benefit-card">
+                    <div class="icon">🌱</div>
+
+                    <h3>Развитие ребёнка</h3>
+
+                    <p>
+                        Индивидуальные занятия, развивающие
+                        игры и наблюдение за изменениями
+                        с учётом возраста и интересов малыша.
+                    </p>
+                </article>
+
+                <article class="benefit-card">
+                    <div class="icon">📅</div>
+
+                    <h3>Порядок в делах</h3>
+
+                    <p>
+                        Семейный календарь, напоминания,
+                        планирование питания и организация
+                        ежедневных задач в одном месте.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ИИ-помощники -->
+
+        <section class="assistants" id="assistants">
+
+            <div class="container">
+
+                <h2>Восемь помощников.<br>Одна команда.</h2>
+
+                <p class="section-description">
+                    У каждой Пташки своя специализация.
+                    Выберите помощника и узнайте, чем он
+                    сможет пригодиться вашей семье.
+                </p>
+
+                <div class="tabs" id="tabs"></div>
+
+                <div class="assistant-content"
+                     id="assistantContent"
+                     aria-live="polite">
+
+                    <div>
+                        <div class="assistant-label">
+                            Пример вопроса
+                        </div>
+
+                        <div class="question" id="question"></div>
+                    </div>
+
+                    <div>
+                        <div class="assistant-label" id="role"></div>
+                        <div class="answer" id="answer"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Как работает -->
+
+        <section class="container how" id="how">
+
+            <h2>Как это работает?</h2>
+
+            <p class="section-description">
+                Пташки учитывают особенности именно вашего
+                ребёнка и меняются вместе с ним.
+            </p>
+
+            <div class="steps">
+
+                <article class="step">
+
+                    <div class="step-number">1</div>
+
+                    <h3>Расскажите о малыше</h3>
+
+                    <p>
+                        Отмечайте новые навыки, интересы,
+                        особенности сна и питания.
+                        Так формируется индивидуальный
+                        цифровой профиль ребёнка.
+                    </p>
+
+                </article>
+
+                <article class="step">
+
+                    <div class="step-number">2</div>
+
+                    <h3>Получайте рекомендации</h3>
+
+                    <p>
+                        ИИ-помощники анализируют наблюдения,
+                        обращаются к проверенной базе знаний
+                        и подбирают подходящие рекомендации
+                        со ссылками на источники.
+                    </p>
+
+                </article>
+
+                <article class="step">
+
+                    <div class="step-number">3</div>
+
+                    <h3>Растите вместе</h3>
+
+                    <p>
+                        Пробуйте новые занятия, отмечайте
+                        результаты и следите за развитием.
+                        Пташки будут учитывать ваш опыт
+                        в следующих рекомендациях.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Безопасность -->
+
+        <section class="container safety" id="safety">
+
+            <div class="safety-decoration">✦</div>
+
+            <h2>Главные решения всегда остаются за вами</h2>
+
+            <p>
+                Ранние пташки не ставят диагнозы и не заменяют
+                консультацию специалиста. Медицински, юридически
+                и финансово значимые действия выполняются только
+                после вашего явного подтверждения.
+            </p>
+
+        </section>
+
+        <!-- Частые вопросы -->
+
+        <section class="container faq" id="faq">
+
+            <h2>Частые вопросы</h2>
+
+            <details>
+                <summary>
+                    Для какого возраста подходят Пташки?
+                </summary>
+
+                <p>
+                    Платформа предназначена для родителей детей
+                    от рождения до семи лет. Рекомендации
+                    учитывают возраст и индивидуальные
+                    особенности ребёнка.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Что такое цифровой профиль ребёнка?
+                </summary>
+
+                <p>
+                    Это единая история наблюдений за развитием
+                    ребёнка. Она помогает учитывать изменения
+                    навыков, интересов, режима и других
+                    особенностей на протяжении взросления.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Откуда берутся рекомендации?
+                </summary>
+
+                <p>
+                    В основе проекта лежит технология поиска
+                    по проверенной базе знаний. Платформа
+                    предусматривает обязательное указание
+                    источников информации в соответствующих
+                    ответах.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Могут ли Пташки заменить педиатра?
+                </summary>
+
+                <p>
+                    Нет. Помощник может систематизировать
+                    наблюдения и помочь подготовиться
+                    к консультации. Диагностику и лечение
+                    осуществляет врач.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Можно ли создавать персональные сказки?
+                </summary>
+
+                <p>
+                    Да, для этого предусмотрен помощник
+                    Сказочник. Он создаёт аудиоистории
+                    продолжительностью от 5 до 15 минут
+                    с учётом интересов ребёнка.
+                </p>
+            </details>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал -->
+
+    <footer>
+
+        <div class="container footer-inner">
+
+            <a href="#top" class="logo">
+
+                <svg viewBox="0 0 400 460">
+                    <use href="#chick"></use>
+                </svg>
+
+                <span>Ранние<br>пташки</span>
+
+            </a>
+
+            <div class="copyright">
+                © 2026 Ранние пташки<br>
+                Сервис формирования ответственного воспитания
+            </div>
+
+            <a href="#top" class="back-top">
+                Наверх ↑
+            </a>
+
         </div>
 
-        <div class="floating-card fc-1">
-          <div class="fc-icon">🧠</div>
-          <div>Психолог</div>
-        </div>
-        <div class="floating-card fc-2">
-          <div class="fc-icon">📚</div>
-          <div>Методист</div>
-        </div>
-        <div class="floating-card fc-3">
-          <div class="fc-icon">🩺</div>
-          <div>Педиатр</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </footer>
 
-<!-- PROBLEM -->
-<section id="problem" class="problem">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Проблема</div>
-      <h2 class="section-title">Родительство не должно быть тревожным</h2>
-      <p class="section-desc">Каждый день родители сталкиваются с десятками вопросов, страхов и рутины. Существующие сервисы решают лишь часть задач.</p>
-    </div>
+    <script>
+        const assistants = [
+            {
+                name: "Психолог",
+                question: "«Ребёнок расстраивается, когда пора уходить с площадки. Как ему помочь?»",
+                answer: "Поможет разобраться в эмоциональных реакциях ребёнка, подскажет способы взаимодействия и предложит подходящие игры для развития социальных навыков."
+            },
+            {
+                name: "Методист",
+                question: "«Дочке три года, она любит поезда. Во что поиграть дома?»",
+                answer: "Подберёт развивающие занятия с учётом возраста и интересов. Например, предложит построить станции из подушек и развезти игрушки по цветам билетов."
+            },
+            {
+                name: "Педиатр",
+                question: "«Как менялся дневной сон малыша за последнюю неделю?»",
+                answer: "Соберёт записи о режиме дня, поможет отследить изменения и подготовить вопросы для консультации с врачом. Не ставит диагнозы."
+            },
+            {
+                name: "Шеф",
+                question: "«Что приготовить на ужин из кабачка и риса?»",
+                answer: "Предложит варианты блюд, поможет составить меню на неделю с учётом возраста ребёнка, семейных предпочтений и указанных ограничений."
+            },
+            {
+                name: "Сказочник",
+                question: "«Придумаешь сказку про маленького птенца, который боялся темноты?»",
+                answer: "Создаст персональную аудиосказку продолжительностью от 5 до 15 минут. Вы сможете выбрать героев, сюжет и настроение истории."
+            },
+            {
+                name: "Наставник",
+                question: "«Почему ребёнок просит читать одну и ту же книжку каждый вечер?»",
+                answer: "Найдёт объяснение в проверенной базе знаний, расскажет о возможных причинах и предоставит ссылки на источники для самостоятельного изучения."
+            },
+            {
+                name: "Секретарь",
+                question: "«Как не забыть про утренник, бассейн и запись к врачу?»",
+                answer: "Поможет организовать семейный календарь, подготовить напоминания и собрать повседневные задачи в одном месте."
+            },
+            {
+                name: "Цензор",
+                question: "«Нет ли в этой сказке сцен, которые могут напугать малыша?»",
+                answer: "Проверит содержание материалов и отметит потенциально неподходящие для возраста ребёнка фрагменты."
+            }
+        ];
 
-    <div class="problem-grid">
-      <div class="problem-card">
-        <div class="problem-emoji">😰</div>
-        <h3 class="problem-title">Родительская тревожность</h3>
-        <p class="problem-desc">Страхи, мнительность, выгорание. «А всё ли так с моим ребёнком?» — вопрос, который не даёт уснуть.</p>
-      </div>
+        const tabs = document.getElementById("tabs");
+        const question = document.getElementById("question");
+        const answer = document.getElementById("answer");
+        const role = document.getElementById("role");
+        const content = document.getElementById("assistantContent");
 
-      <div class="problem-card">
-        <div class="problem-emoji">⏰</div>
-        <h3 class="problem-title">Нехватка времени</h3>
-        <p class="problem-desc">Терять часы на поиски ответов в интернете, запоминать или куда-то записывать всё о ребёнке.</p>
-      </div>
+        function selectAssistant(index) {
+            const assistant = assistants[index];
 
-      <div class="problem-card">
-        <div class="problem-emoji">🔄</div>
-        <h3 class="problem-title">Рутина</h3>
-        <p class="problem-desc">Рутина — рутина — рутина. Ежедневные задачи по уходу, питанию, режиму, занятиям.</p>
-      </div>
+            document.querySelectorAll(".tab").forEach((tab, i) => {
+                tab.classList.toggle("active", i === index);
+                tab.setAttribute("aria-pressed", i === index);
+            });
 
-      <div class="problem-card">
-        <div class="problem-emoji">🎯</div>
-        <h3 class="problem-title">Упущенные «окошки»</h3>
-        <p class="problem-desc">Когда не обратили вовремя внимание на несоответствия в развитии, которые потом требуют глубокой коррекции.</p>
-      </div>
+            question.textContent = assistant.question;
+            answer.textContent = assistant.answer;
+            role.textContent = assistant.name;
 
-      <div class="problem-card">
-        <div class="problem-emoji">🤹</div>
-        <h3 class="problem-title">Разрозненные сервисы</h3>
-        <p class="problem-desc">Нет сквозного сервиса от рождения до школы, охватывающего все стороны ухода и воспитания.</p>
-      </div>
+            content.classList.remove("animate");
 
-      <div class="problem-card">
-        <div class="problem-emoji">🙌</div>
-        <h3 class="problem-title">«Занятые руки»</h3>
-        <p class="problem-desc">Проблема родителей малышей до года: нужно решать задачи, когда обе руки заняты ребёнком.</p>
-      </div>
-    </div>
-  </div>
-</section>
+            void content.offsetWidth;
 
-<!-- AGENTS -->
-<section id="agents" class="solution">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Решение</div>
-      <h2 class="section-title">8 специализированных ИИ-агентов</h2>
-      <p class="section-desc">Каждый агент — эксперт в своей области. Вместе они образуют мультиагентный оркестратор с общей памятью и до 30 шагов в сценарии.</p>
-    </div>
+            content.classList.add("animate");
+        }
 
-    <div class="agents-grid">
-      <div class="agent-card">
-        <div class="agent-icon">🧠</div>
-        <div class="agent-role">Агент 01</div>
-        <h3 class="agent-name">Психолог</h3>
-        <p class="agent-desc">Эмоционально-социальное развитие, маркеры внимания, поведенческие паттерны.</p>
-      </div>
+        assistants.forEach((assistant, index) => {
+            const button = document.createElement("button");
 
-      <div class="agent-card">
-        <div class="agent-icon">📚</div>
-        <div class="agent-role">Агент 02</div>
-        <h3 class="agent-name">Методист</h3>
-        <p class="agent-desc">Индивидуальная образовательная траектория, задания по возрасту и интересам.</p>
-      </div>
+            button.className = "tab";
+            button.textContent = assistant.name;
+            button.type = "button";
 
-      <div class="agent-card">
-        <div class="agent-icon">🩺</div>
-        <div class="agent-role">Агент 03</div>
-        <h3 class="agent-name">Педиатр</h3>
-        <p class="agent-desc">Режим, здоровье и телеметрия — без постановки диагнозов, с рекомендациями.</p>
-      </div>
+            button.addEventListener("click", () => {
+                selectAssistant(index);
+            });
 
-      <div class="agent-card">
-        <div class="agent-icon">🍎</div>
-        <div class="agent-role">Агент 04</div>
-        <h3 class="agent-name">Шеф</h3>
-        <p class="agent-desc">Рацион, проекты меню, бытовые рекомендации по питанию и уходу.</p>
-      </div>
+            tabs.appendChild(button);
+        });
 
-      <div class="agent-card">
-        <div class="agent-icon">🛡️</div>
-        <div class="agent-role">Агент 05</div>
-        <h3 class="agent-name">Цензор</h3>
-        <p class="agent-desc">Независимая фильтрация контента. Macro-F1 ≥ 0,90 для безопасности ребёнка.</p>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-icon">📖</div>
-        <div class="agent-role">Агент 06</div>
-        <h3 class="agent-name">Сказочник</h3>
-        <p class="agent-desc">Безопасные аудиоистории 5–15 минут, адаптированные под возраст и интересы.</p>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-icon">💡</div>
-        <div class="agent-role">Агент 07</div>
-        <h3 class="agent-name">Наставник</h3>
-        <p class="agent-desc">Ответы из верифицированной RAG-базы с обязательным цитированием источников.</p>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-icon">🗓️</div>
-        <div class="agent-role">Агент 08</div>
-        <h3 class="agent-name">Секретарь</h3>
-        <p class="agent-desc">Календари, документы, ЕПГУ, ЕМИАС, интеграция с «умным домом» и IoT.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TECH -->
-<section id="tech" class="tech">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Инновационная технология</div>
-      <h2 class="section-title">Четыре технологических столпа</h2>
-      <p class="section-desc">Научно обоснованная архитектура, которая делает платформу надёжной и персонализированной.</p>
-    </div>
-
-    <div class="tech-grid">
-      <div class="tech-card">
-        <div class="tech-number">01</div>
-        <h3 class="tech-title">Динамический цифровой профиль ребёнка</h3>
-        <p class="tech-desc">Лонгитюдный профиль по 5 доменам развития, не менее 150 версионируемых показателей с источником, временной меткой и уровнем уверенности.</p>
-      </div>
-
-      <div class="tech-card">
-        <div class="tech-number">02</div>
-        <h3 class="tech-title">Мультиагентный оркестратор</h3>
-        <p class="tech-desc">8 специализированных агентов с общей памятью: декомпозиция задач, маршрутизация, разрешение противоречий, до 30 шагов и 16 вызовов инструментов в сценарии.</p>
-      </div>
-
-      <div class="tech-card">
-        <div class="tech-number">03</div>
-        <h3 class="tech-title">Верифицированная база знаний (RAG)</h3>
-        <p class="tech-desc">До 100 000 документов и 5 млн фрагментов: гибридный поиск, переранжирование и обязательное цитирование источников.</p>
-      </div>
-
-      <div class="tech-card">
-        <div class="tech-number">04</div>
-        <h3 class="tech-title">Human-in-the-Loop</h3>
-        <p class="tech-desc">Система не ставит диагнозы и не заменяет специалиста: медицински, юридически и финансово значимые действия — только после явного подтверждения человека.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CYCLE -->
-<section id="cycle" class="cycle">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Принцип работы</div>
-      <h2 class="section-title">Замкнутый интеллектуальный контур</h2>
-      <p class="section-desc">Наблюдение → интерпретация → рекомендация → контролируемое действие. Безопасно и прозрачно на каждом шаге.</p>
-    </div>
-
-    <div class="cycle-box">
-      <div class="cycle-flow">
-        <div class="cycle-step">👁️ Наблюдение</div>
-        <div class="cycle-step">🧩 Интерпретация</div>
-        <div class="cycle-step">💡 Рекомендация</div>
-        <div class="cycle-step">✅ Действие</div>
-      </div>
-
-      <div class="cycle-notes">
-        <div class="cycle-note">
-          <div class="cycle-note-title">🔒 Безопасность прежде всего</div>
-          <div class="cycle-note-desc">Платформа не ставит диагнозы и не заменяет врача, психолога или педагога. Критические рекомендации всегда требуют подтверждения специалиста.</div>
-        </div>
-
-        <div class="cycle-note">
-          <div class="cycle-note-title">📊 Лонгитюдное ведение</div>
-          <div class="cycle-note-desc">Профиль ребёнка ведётся с рождения до начала подготовки к школе — сквозная история развития без потери контекста.</div>
-        </div>
-
-        <div class="cycle-note">
-          <div class="cycle-note-title">🔗 Интеграции</div>
-          <div class="cycle-note-desc">Умные колонки, IoT-устройства, Госуслуги (ЕПГУ), ЕМИАС — единая экосистема помощи родителям.</div>
-        </div>
-
-        <div class="cycle-note">
-          <div class="cycle-note-title">🎯 Персонализация</div>
-          <div class="cycle-note-desc">Каждая рекомендация учитывает возраст, темп развития, интересы ребёнка и контекст семьи.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-box">
-      <h2 class="cta-title">Начните растить ребёнка уверенно</h2>
-      <p class="cta-desc">Присоединяйтесь к тысячам родителей, которые уже используют научно обоснованную поддержку ИИ для развития своих детей.</p>
-      <button class="cta-btn">Попробовать бесплатно →</button>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#" class="logo">
-          <div class="logo-icon">🐥</div>
-          <span>Ранние пташки</span>
-        </a>
-        <p>Мультиагентная мультимодальная ИИ-платформа научно обоснованной поддержки родительства и персонализации развития ребёнка до 7 лет.</p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Платформа</h4>
-        <ul>
-          <li><a href="#agents">8 агентов</a></li>
-          <li><a href="#tech">Технология</a></li>
-          <li><a href="#cycle">Как работает</a></li>
-          <li><a href="#">Безопасность</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Компания</h4>
-        <ul>
-          <li><a href="#">О нас</a></li>
-          <li><a href="#">Наука</a></li>
-          <li><a href="#">Блог</a></li>
-          <li><a href="#">Контакты</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Контакты</h4>
-        <ul>
-          <li><a href="mailto:hello@rannie-ptashki.ru">hello@rannie-ptashki.ru</a></li>
-          <li><a href="#">+7 (800) 555-35-35</a></li>
-          <li><a href="#">Москва, Россия</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div>© 2026 Ранние пташки. Все права защищены.</div>
-      <div>Сделано с заботой о детях и родителях 🐥</div>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // Smooth scroll
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  // Fade-in animation
-  const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('.problem-card, .agent-card, .tech-card, .cycle-note').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
-  });
-
-  // Nav shadow on scroll
-  const nav = document.querySelector('nav');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      nav.style.boxShadow = '0 4px 20px rgba(14, 16, 53, 0.06)';
-    } else {
-      nav.style.boxShadow = 'none';
-    }
-  });
-</script>
+        selectAssistant(0);
+    </script>
 
 </body>
 </html>
